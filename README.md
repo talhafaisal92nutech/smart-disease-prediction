@@ -29,6 +29,10 @@ In the app sidebar, select Diabetes (PIMA) or Heart Disease, optionally upload y
 
 For diabetes, glucose and BMI carry most of the weight — high values push the prediction strongly towards diabetes, which matches clinical knowledge. For heart disease, chest pain type, maximum heart rate and ST depression matter most. The SHAP plots in `images/` show the full picture.
 
+## Honest note on the scores
+
+The heart dataset as published contains many duplicate rows, so test scores on it look better than they really are (Random Forest reaches 100%). The diabetes results are the realistic ones. The data is kept as-is to match the CEP report.
+
 ## Author
 
 Muhammad Talha — Computer Engineering, NUTECH Islamabad.

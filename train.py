@@ -3,8 +3,11 @@
 # Diabetes + Heart Disease
 # ==============================
 
+import os
 import warnings
 warnings.filterwarnings("ignore")
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 import numpy as np
 import pandas as pd
@@ -114,7 +117,7 @@ def run_training(df, target_col, title):
         plt.figure()
         shap.summary_plot(shap_values, X_test_trans, feature_names=X.columns, show=False)
         safe_title = title.lower().replace(" ", "_")
-        out_path = f"shap_summary_{safe_title}.png"
+        out_path = os.path.join(BASE_DIR, "images", f"shap_summary_{safe_title}.png")
         plt.savefig(out_path, bbox_inches="tight", dpi=150)
         plt.close()
         print(f"Saved SHAP summary plot to: {out_path}")
@@ -128,12 +131,12 @@ def run_training(df, target_col, title):
 if __name__ == "__main__":
 
     # Diabetes dataset
-    diabetes = pd.read_csv("diabetes.csv")
+    diabetes = pd.read_csv(os.path.join(BASE_DIR, "data", "diabetes.csv"))
     for col in ["Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI"]:
         diabetes[col] = diabetes[col].replace(0, np.nan)
 
     run_training(diabetes, "Outcome", "Diabetes (PIMA)")
 
     # Heart Disease dataset
-    heart = pd.read_csv("heart.csv")
+    heart = pd.read_csv(os.path.join(BASE_DIR, "data", "heart.csv"))
     run_training(heart, "target", "Heart Disease")

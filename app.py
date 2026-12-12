@@ -1,3 +1,4 @@
+import os
 import warnings
 warnings.filterwarnings("ignore")
 
@@ -212,7 +213,8 @@ if uploaded is not None:
     df = pd.read_csv(uploaded)
     data_source = "Custom Upload"
 else:
-    fallback_path = "diabetes.csv" if dataset == "Diabetes (PIMA)" else "heart.csv"
+    name = "diabetes.csv" if dataset == "Diabetes (PIMA)" else "heart.csv"
+    fallback_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", name)
     try:
         df = pd.read_csv(fallback_path)
         data_source = "Bundled Dataset"
